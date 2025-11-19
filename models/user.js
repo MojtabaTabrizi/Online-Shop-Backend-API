@@ -3,6 +3,13 @@ const mongoose = require('mongoose');
 const slugify=require('slugify');
 
 const UserSchema = new mongoose.Schema({
+    userName:{
+        type:String,
+        required:true,
+        trim:true
+    },
+    otp:String,
+    otpExpire: String,
     fisrtName:{
         type :String,
         required :[true,'please add a name'],
@@ -31,7 +38,6 @@ const UserSchema = new mongoose.Schema({
         type:[String , 'please add a password'],
         minlenght:[8,'password must be at least 8 characters'],
         maxlenght:[20,'password can not be more than 20 characters'],
-        select :false
        
     },
     phone:{
@@ -71,13 +77,6 @@ const UserSchema = new mongoose.Schema({
         zipcode:String,
         country:String
     },
-    carts:[{
-        type:mongoose.Schema.Types.ObjectId , ref:'Cart'
-    }],
-    orders:[{
-        type:mongoose.Schema.Types.ObjectId , ref:'Order'
-
-    }],
     avatar:{
         type:String,
         default:'no-photo.jpg'
@@ -86,18 +85,7 @@ const UserSchema = new mongoose.Schema({
         type:Boolean,
         default:true
     },
-    createdAt:{
-        type:Date,
-        default:Date.now
-    }
-});
+}, {timestamps:true});
 
-
-UserSchema.pre('save',function(next){
-    if(this.isModified('name')){
-        this.slug =slugify(this.name , {
-            lower:true , strict:true });
-    }
-})
 
 module.exports=mongoose.model('User',UserSchema);
