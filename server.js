@@ -4,6 +4,8 @@ const connectDB=require('./config/db');
 const morgan=require('morgan');
 const users=require('./routes/users');
 const auth = require("./routes/auth");
+const colors=require('colors');
+const errorHandler=require('./middleware/error');
 
 dotenv.config({path:'./config/config.env'});
 connectDB();
@@ -13,14 +15,16 @@ if(process.env.NODE_ENV==='development'){
     app.use(morgan('dev'));
 }
 app.use('/api/v1/users',users);
+
 app.use('/api/v1',auth);
+app.use(errorHandler);
+
 const PORT=process.env.PORT||3000;
 
 const user=require('./models/user');
 
-const server = app.listen(PORT,console.log(`server running mode ${process.env.NODE_ENV} on port ${PORT}`));
+const server = app.listen(PORT,console.log(`server running mode ${process.env.NODE_ENV} on port ${PORT}`.blue));
 process.on('unhandledRejection' , (err,Promise)=>{
     console.log(`Error: ${err.message}`);
     server.close(()=>process.exit(1));
 });
-require('./controllers/user_controller');

@@ -1,25 +1,25 @@
 
 const mongoose = require('mongoose');
-const slugify=require('slugify');
 
 const UserSchema = new mongoose.Schema({
     userName:{
         type:String,
         required:true,
+        unique:true,
         trim:true
     },
     otp:String,
-    otpExpire: String,
-    fisrtName:{
+    otpExpire: Date,
+    firstName:{
         type :String,
-        required :[true,'please add a name'],
+        required:[true,'please add a first name'],
         trim:true,
         maxlenght:[15,'first name can not be more than 50 characters']
           
     },
     lastName:{
         type :String,
-        required :[true,'please add a name'],
+        required :[true,'please add a last name'],
         trim:true,
         maxlenght:[20,'last name can not be more than 50 characters']
     },
@@ -33,12 +33,6 @@ const UserSchema = new mongoose.Schema({
 
         ],
         default:'customer'
-    },
-    password:{
-        type:[String , 'please add a password'],
-        minlenght:[8,'password must be at least 8 characters'],
-        maxlenght:[20,'password can not be more than 20 characters'],
-       
     },
     phone:{
         type:String,
