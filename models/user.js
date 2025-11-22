@@ -4,7 +4,7 @@ const UserSchema = new mongoose.Schema({
     userName:{
         type:String,
         //required:true,
-        unique:true,
+        //unique:true,
         trim:true
     },
     otp:String,
@@ -41,7 +41,7 @@ const UserSchema = new mongoose.Schema({
     },
     email:{
         type:String,
-        unique:true,
+        //unique:true,
         //required:[true,'please add an email address'],
         match:[/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,'please add a valid email address']
 

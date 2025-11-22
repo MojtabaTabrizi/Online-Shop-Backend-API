@@ -2,33 +2,48 @@ const user=require('../models/user');
 const errorResponse=require('../utils/errorResponse');
 const asyncHandler=require('../middleware/async');
 
+
+function generateOTP(){
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+function getOtpExpire(){
+    return new Date(Date.now() +  3 * 60 * 1000 );
+}
+
 module.exports.sendOTP= asyncHandler(async(req,res,next)=>{
 
-    /*console.log('sendotp called');
     const { phone } = req.body;
     
     if (!phone) {
         return res.status(400).json({ message: "Phone is required" });
     }
+
     // generate otp 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = generateOTP();
     console.log(otp);
-    
-    const user =  User({phone , otp , otpExpire: (Date.now() * 3 * 60 * 1000 ).toString()});
-    console.log(user); await user.save();
-    
-    
-    res.status(200).send({
-        message: `OTP sent ${otp}`,
-        phone
-    });*/
+    const otpExpire= getOtpExpire();
+
+    if(await user.exists({phone})){
+        return res.status(200).json({
+            message: `OTP ${otp} sent for login with otpexpire: ${otpExpire}`,
+            phone
+        });
+    }   
+    else {
+        return res.status(200).json({
+            message:`OTP ${otp} sent for register with otpexpire: ${otpExpire}`,
+            phone
+        });
+    }   
+        
 });
 
 module.exports.verifyOTP = async (req,res,next)=>{
    
 };
 
-module.exports.registerUser =async (req,res,next)=>{
+module.exports.registerUser =asyncHandler(async (req,res,next)=>{
     const {phone} = req.body ;
     if (!phone ) {
         return res.status(400).json({ message: "Phone is required" });
@@ -44,34 +59,7 @@ module.exports.registerUser =async (req,res,next)=>{
         message: "User registered successfully",
         user_acc,
     });
-    /*try {
-        const { phone, username } = req.body;
-
-        if (!phone || !username) {
-            return res.status(400).json({ message: "Phone and username are required" });
-        }
-
-        const user = await User.findOne({ phone });
-
-        if (!user) {
-            return res.status(404).json({ message: "Phone not verified" });
-        }
-        if (user.username) {
-            return res.status(400).json({ message: "You are already registered" });
-        }
-        user.username = username;
-        await user.save();
-
-        res.status(201).json({
-            message: "User registered successfully",
-            user,
-            token: generateToken(user._id)
-        });
-
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }*/
-};
+});
 
 module.exports.loginUser = async (req,res,next)=>{
     /*try {
