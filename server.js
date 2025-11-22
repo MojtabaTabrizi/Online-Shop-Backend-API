@@ -14,9 +14,11 @@ app.use(express.json());
 if(process.env.NODE_ENV==='development'){
     app.use(morgan('dev'));
 }
-app.use('/api/v1/users',users);
 
-app.use('/api/v1',auth);
+//
+app.use('/api/v1/users',users);
+app.use('/api/v1/auth',auth);
+
 app.use(errorHandler);
 
 const PORT=process.env.PORT||3000;

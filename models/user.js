@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const UserSchema = new mongoose.Schema({
     userName:{
         type:String,
-        required:true,
+        //required:true,
         unique:true,
         trim:true
     },
@@ -11,14 +11,14 @@ const UserSchema = new mongoose.Schema({
     otpExpire: Date,
     firstName:{
         type :String,
-        required:[true,'please add a first name'],
+        //required:[true,'please add a first name'],
         trim:true,
         maxlenght:[15,'first name can not be more than 50 characters']
           
     },
     lastName:{
         type :String,
-        required :[true,'please add a last name'],
+        //required :[true,'please add a last name'],
         trim:true,
         maxlenght:[20,'last name can not be more than 50 characters']
     },
@@ -42,25 +42,25 @@ const UserSchema = new mongoose.Schema({
     email:{
         type:String,
         unique:true,
-        required:[true,'please add an email address'],
+        //required:[true,'please add an email address'],
         match:[/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,'please add a valid email address']
 
     },
     address:{
         type:String,
-        required:true
+        //required:true
 
     },
     location:{
         type:{
             type:String,
             enum:['Point'],
-            required:true
+            //required:true
 
         },
         coordinates:{
             type:[Number],
-            required:true,
+            //required:true,
             index:'2dsphere'
         },
         formattedAddress :String,
