@@ -30,3 +30,4 @@ process.on('unhandledRejection' , (err,Promise)=>{
     console.log(`Error: ${err.message}`);
     server.close(()=>process.exit(1));
 });
+require('./utils/geocoder');
