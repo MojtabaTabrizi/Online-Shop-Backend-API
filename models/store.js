@@ -8,7 +8,6 @@ const StoreSchema = new mongoose.Schema({
         unique:true,
         trim:true,
         maxlenght:[50,'name can not be more than 50 characters']
-          
     },
     slug:String,
     description:{
@@ -20,17 +19,10 @@ const StoreSchema = new mongoose.Schema({
         type:mongoose.Schema.Types.ObjectId , ref:'User' ,
         required:true
     },
-    phone:{
+    contactPhone:{
         type:String,
         required:true
         
-    },
-    email:{
-        type:String,
-        unique:true,
-        required:true,
-        match:[/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,'please add a valid email']
-
     },
     address: {
         street: { type: String },
@@ -48,19 +40,12 @@ const StoreSchema = new mongoose.Schema({
             }
         }
     },
-    categories:[{
-        type:String
-    }],
     rating: {
         type: Number,
         default: 0,
         min: 0,
-        max: 5
+        max: 10
     },
-    products: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Product' 
-    }],
     avatar:{
         type:String,
         default:'default-store.png'
@@ -69,11 +54,7 @@ const StoreSchema = new mongoose.Schema({
         type:Boolean,
         default:true
     },
-    createdAt:{
-        type:Date,
-        default:Date.now
-    }
-});
+} , {timestamps:true});
 
 StoreSchema.pre('save',function(next){
     if(this.isModified('name')){

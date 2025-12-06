@@ -13,20 +13,6 @@ const UserSchema = new mongoose.Schema({
     },
     otp:String,
     otpExpire: Date,
-    /*firstName:{
-        type :String,
-        //required:[true,'please add a first name'],
-        trim:true,
-        maxlenght:[15,'first name can not be more than 50 characters']
-          
-    },
-    lastName:{
-        type :String,
-        //required :[true,'please add a last name'],
-        trim:true,
-        maxlenght:[20,'last name can not be more than 50 characters']
-    },
-    slug:String,*/
     role:{
         type:String,
         enum:[
@@ -47,7 +33,6 @@ const UserSchema = new mongoose.Schema({
         unique:true,
         required:[function(){ return this.profile_completed ===true; } , 'please add an email address'],
         match:[/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,'please add a valid email address']
-
     },
     address:{
         type:String,
@@ -85,7 +70,7 @@ const UserSchema = new mongoose.Schema({
     },
 }, {timestamps:true});
 
-
+//create location field
 UserSchema.pre('save', async function(next) {
     if (!this.location || typeof this.location === 'object') {
         return next();
@@ -109,34 +94,6 @@ UserSchema.pre('save', async function(next) {
     }
     next();
 });
-
-/*
-//create location field
-UserSchema.pre('save', async function(next){
-    if(!this.location || typeof this.location==='object'){
-        return next();
-    }
-    try {
-        
-    } catch (error) {
-        
-    }
-    const loc = await geocoder.geocode(this.location);
-    this.location={
-        type:'Point',
-        coordinates:[loc[0].longitude , loc[0].latitude],
-        formattedAddress:loc[0].formattedAddress,
-        street:loc[0].streetName||loc[0].extra?.road,
-        city :loc[0].city,
-        zipcode:loc[0].zipcode,
-        country:loc[0].country,
-        state:loc[0].state
-    }
-    // do not save address in db
-    this.location=undefined;
-    next();
-});*/
-
 
 //sign JWT and return
 UserSchema.methods.getSignedJwtToken = function(){
