@@ -31,3 +31,4 @@ process.on('unhandledRejection' , (err,Promise)=>{
     server.close(()=>process.exit(1));
 });
 require('./utils/geocoder');
+require('./controllers/auth_controller');

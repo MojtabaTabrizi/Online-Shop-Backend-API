@@ -3,17 +3,18 @@ const express=require('express');
 const {
     loginUser,
     logoutUser,
-    registerUser,
-    sendOTP,
+    completeOptionalProfileInfo,
+    completeRequiredProfileInfo,
     verifyOTP
 
 } = require('../controllers/auth_controller')
 
 const router =express.Router();
 
+const {protect}=require('../middleware/protect');
 router
-    .route('/sendOTP')
-    .post(sendOTP);
+    .route('/completeRequiredProfileInfo')
+    .put(protect , completeRequiredProfileInfo);
 
 router
     .route('/verifyOTP')
@@ -28,8 +29,8 @@ router
     .post(logoutUser);
 
 router
-    .route('/registerUser')
-    .post(registerUser);
+    .route('/completeOptionalProfileInfo')
+    .post(completeOptionalProfileInfo);
     
   
 module.exports= router;
