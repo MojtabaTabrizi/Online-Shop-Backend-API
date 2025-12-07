@@ -61,14 +61,9 @@ module.exports.verifyOTP = async (req,res,next)=>{
     user_acc.otp=undefined;
     user_acc.otpExpire=undefined;
     await user_acc.save();
-    const token = user_acc.getSignedJwtToken();
 
-    res.status(200).json({
-        success:true,
-        message:'otp verified successfully',
-        token,
-        user: user_acc
-    });
+    //
+    sendTokenResponse(user_acc, 200 , res);
    
 };
 
@@ -114,10 +109,34 @@ module.exports.completeRequiredProfileInfo= asyncHandler(async (req, res , next)
     res.status(200).json({
         success:true,
         message:'profile completed successfully',
-    user_acc
+        user_acc
     });
 });
 
 module.exports.completeOptionalProfileInfo= asyncHandler(async (req, res , next)=>{
     
 });
+
+//Get token from model , create cookie and send response
+const sendTokenResponse = (user_acc, statusCode , res)=>{
+    
+    const token = user_acc.getSignedJwtToken();
+    const options ={
+        expires:new Date(Date.now() + process.env.JWT_COOKIE_EXPIRE * 24 * 60 * 60 *1000),
+        httpOnly:true
+    };
+
+    if(process.env.NODE_ENV === 'production'){
+        options.secure=true;
+    }
+
+    res
+        .status(statusCode)
+        .cookie('token', token , options)
+        .json({
+            success:true,
+            message:'otp verified successfully',
+            token,
+            user_acc
+    });
+} 

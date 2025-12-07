@@ -5,13 +5,21 @@ const morgan=require('morgan');
 const users=require('./routes/users');
 const auth = require("./routes/auth");
 const store = require('./routes/store');
+const cookieParser=require('cookie-parser');
 const colors=require('colors');
 const errorHandler=require('./middleware/error');
 
 dotenv.config({path:'./config/config.env'});
 connectDB();
 const app=express();
+
+// Body Parser
 app.use(express.json());
+
+//Cookie Parser
+app.use(cookieParser());
+
+// dev logging middleware
 if(process.env.NODE_ENV==='development'){
     app.use(morgan('dev'));
 }

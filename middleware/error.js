@@ -21,7 +21,7 @@ const errorHandler = (err , req , res, next)=>{
 
     // mongoose bad objectID
     if(err.name === 'CastError'){
-        const message =`user not found with id ${err.value}`;
+        const message =`object not found with id ${err.value}`;
         error =new errorResponse(message,404);
     }
 
