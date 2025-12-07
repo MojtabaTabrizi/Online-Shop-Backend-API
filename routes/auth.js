@@ -5,13 +5,14 @@ const {
     logoutUser,
     completeOptionalProfileInfo,
     completeRequiredProfileInfo,
-    verifyOTP
+    verifyOTP,
+    getMe
 
 } = require('../controllers/auth_controller')
 
 const router =express.Router();
 
-const {protect}=require('../middleware/protect');
+const {protect , authorize}=require('../middleware/protect');
 router
     .route('/completeRequiredProfileInfo')
     .put(protect , completeRequiredProfileInfo);
@@ -31,6 +32,10 @@ router
 router
     .route('/completeOptionalProfileInfo')
     .post(completeOptionalProfileInfo);
+
+router
+    .route('/getMe')
+    .get(protect , authorize('customer') , getMe);
     
   
 module.exports= router;

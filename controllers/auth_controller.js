@@ -139,4 +139,11 @@ const sendTokenResponse = (user_acc, statusCode , res)=>{
             token,
             user_acc
     });
-} 
+};
+
+module.exports.getMe=asyncHandler(async(req,res,next)=>{
+    const user_acc=await user.findById(req.user.id);
+    res
+        .status(200)
+        .json({success:true,data:user_acc});
+});
