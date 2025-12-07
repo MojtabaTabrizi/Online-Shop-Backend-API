@@ -17,12 +17,11 @@ const StoreSchema = new mongoose.Schema({
     },
     owner:{
         type:mongoose.Schema.Types.ObjectId , ref:'User' ,
-        required:true
+        //required:true
     },
     contactPhone:{
         type:String,
         required:true
-        
     },
     address: {
         street: { type: String },
@@ -35,7 +34,7 @@ const StoreSchema = new mongoose.Schema({
             },
             coordinates: {
                 type: [Number], 
-                required: true,
+                //required: true,
                 index:'2dsphere'
             }
         }
@@ -58,9 +57,12 @@ const StoreSchema = new mongoose.Schema({
 
 StoreSchema.pre('save',function(next){
     if(this.isModified('name')){
-        this.slug =slugify(this.name , {
-            lower:true , strict:true });
+        this.slug =slugify(this.name , 
+        {
+            lower:true , strict:true 
+        });
     }
+    next();
 });
 
 module.exports=mongoose.model('Store',StoreSchema);

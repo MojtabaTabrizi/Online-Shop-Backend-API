@@ -2,7 +2,6 @@ const user=require('../models/user');
 const ErrorResponse=require('../utils/errorResponse');
 const asyncHandler=require('../middleware/async');
 
-
 function generateOTP(){
     return Math.floor(100000 + Math.random() * 900000).toString();
 }
@@ -73,34 +72,6 @@ module.exports.verifyOTP = async (req,res,next)=>{
    
 };
 
-/*
-module.exports.registerUser =asyncHandler(async (req,res,next)=>{
-    const {phone} = req.body ;
-    if (!phone ) {
-        return res.status(400).json({ message: "Phone is required" });
-    }
-    const user_exist = await user.findOne({ phone });
-    if (user_exist){
-        
-        return res.status(400).json({ message: "You are already registered" });
-    }
-    const user_acc =await user.create({phone});
-
-    // create token 
-    const token = user_acc.getSignedJwtToken();
-
-    res.status(201).json({
-        success:true,
-        message: "User registered successfully",
-        user_acc,
-        token
-    });
-});
-
-module.exports.sendOTP = asyncHandler( async (req,res,next)=>{
-    
-});
-*/
 module.exports.logoutUser = asyncHandler( async (req,res,next)=>{
     res.status(200).json({
         success:true,

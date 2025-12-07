@@ -4,6 +4,7 @@ const connectDB=require('./config/db');
 const morgan=require('morgan');
 const users=require('./routes/users');
 const auth = require("./routes/auth");
+const store = require('./routes/store');
 const colors=require('colors');
 const errorHandler=require('./middleware/error');
 
@@ -18,12 +19,13 @@ if(process.env.NODE_ENV==='development'){
 //
 app.use('/api/v1/users',users);
 app.use('/api/v1/auth',auth);
+app.use('/api/v1/store', store);
 
 app.use(errorHandler);
 
 const PORT=process.env.PORT||3000;
 
-const user=require('./models/user');
+//const user=require('./models/user');
 
 const server = app.listen(PORT,console.log(`server running mode ${process.env.NODE_ENV} on port ${PORT}`.blue));
 process.on('unhandledRejection' , (err,Promise)=>{
