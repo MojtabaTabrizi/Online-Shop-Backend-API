@@ -3,7 +3,7 @@ const ErrorResponse=require('../utils/errorResponse');
 const asyncHandler=require('../middleware/async');
 
 function generateOTP(){
-    return Math.floor(100000 + Math.random() * 900000).toString();
+    return Math.floor(12345 + Math.random() * 99999).toString();
 }
 
 function getOtpExpire(){

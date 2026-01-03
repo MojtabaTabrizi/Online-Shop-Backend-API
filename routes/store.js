@@ -7,7 +7,8 @@ const {
     getStoreProducts,
     getProductsByCategory,
     getStoreCategories,
-    createStore
+    createStore,
+    getProducts
 
 } = require('../controllers/store_controller')
 
@@ -20,13 +21,14 @@ router
 router
     .route('/:storeId')
     .get(getStoreByID)
+    .get(getProducts);
     
 router
     .route('/:storeId/categories')
     .get(getStoreCategories);
 
 router
-    .route('/:storeId/categories/:categiryId/products')
+    .route('/:storeId/categories/:categoryId/products')
     .get(getProductsByCategory)
 
 router

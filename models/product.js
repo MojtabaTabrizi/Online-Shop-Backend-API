@@ -5,12 +5,12 @@ const productSchema = new mongoose.Schema({
 	uid: { //uuid
 		type: String,
 		required: true,
-	},
+	},user:{},
 	name: {
 		type: String,
 		required: true,
 	},
-  slug:String,
+  	slug:String,
 	img: {
 		type: Array,
 		required: false,

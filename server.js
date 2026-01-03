@@ -1,6 +1,7 @@
 const express=require('express');
 const dotenv=require('dotenv');
 const connectDB=require('./config/db');
+//
 const morgan=require('morgan');
 const users=require('./routes/users');
 const auth = require("./routes/auth");
@@ -33,7 +34,7 @@ app.use(errorHandler);
 
 const PORT=process.env.PORT||3000;
 
-//const user=require('./models/user');
+const user=require('./models/user');
 
 const server = app.listen(PORT,console.log(`server running mode ${process.env.NODE_ENV} on port ${PORT}`.blue));
 process.on('unhandledRejection' , (err,Promise)=>{

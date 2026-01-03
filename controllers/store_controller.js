@@ -4,8 +4,8 @@ const store=require('../models/store');
 const storeProduct=require('../models/storeProduct');
 const productCategory = require('../models/productCategory');
 const product=require('../models/product');
+
 module.exports.getStoreByID = asyncHandler(async (req , res , next)=>{
-    
     const shop_page=await store.findById(req.params.storeId);
 
     if(!shop_page){
@@ -16,85 +16,14 @@ module.exports.getStoreByID = asyncHandler(async (req , res , next)=>{
 });
 
 module.exports.getStoreCategories = asyncHandler (async(req, res , next)=>{
-    const storeProducts = await storeProduct.find({ storeId: req.params.storeId }).populate({
-    path: 'productproID',
-    select: 'productUID'
-  });
-
-  // 2️⃣ جمع‌آوری productUID ها
-  const productIds = storeProducts.map(sp => sp.productproID.productUID);
-
-  // 3️⃣ پیدا کردن دسته‌بندی‌ها
-  const products = await product.find({ uid: { $in: productIds } });
-  const categoryIds = [...new Set(products.flatMap(p => p.catIDList))];
-
-  // 4️⃣ گرفتن اطلاعات دسته‌بندی‌ها
-  const categories = await productCategory.find({ uid: { $in: categoryIds } });
-
-  res.status(200).json({ success: true, count: categories.length, data: categories });
-});
-
-module.exports.getProductsByCategory = asyncHandler(async(req, res , next)=>{
-  const { storeId, categoryId } = req.params;
-
-  // 1️⃣ گرفتن همه محصولات فروشگاه
-  const storeProducts = await StoreProduct.find({ storeId }).populate({
-    path: 'productproID',
-    select: 'productUID'
-  });
-
-  // 2️⃣ جمع‌آوری productUID ها
-  const productIds = storeProducts.map(sp => sp.productproID.productUID);
-
-  // 3️⃣ فیلتر محصولات بر اساس دسته‌بندی
-  const products = await Product.find({
-    uid: { $in: productIds },
-    catIDList: categoryId
-  });
-
-  // 4️⃣ پاسخ
-  res.status(200).json({ success: true, count: products.length, data: products });
-});
-
-module.exports.getStoreProducts = asyncHandler(async(req,res,next)=>{
-    const storeId = req.params.storeId;
-    
-    const storeProducts = await storeProduct.find({ storeId: storeId, isActive: true })
-        .populate({
-            path: 'productproID',
-            populate: { path: 'productUID' }
-        });
-
-    if (!storeProducts || storeProducts.length === 0) {
-        return next(new ErrorResponse('No products found for this store', 404));
+    const categories= await productCategory.find({storeUId : req.params.storeId});
+    if (!categories || categories.length === 0) {
+        return next(new ErrorResponse(`No categories found for store ${req.params.storeId}`, 404));
     }
-
     res.status(200).json({
         success: true,
-        count: storeProducts.length,
-        data: storeProducts
-    });
-});
-
-module.exports.getProductByID = asyncHandler(async(req,res,next)=>{
-    const { storeId, productId } = req.params;
-
-    const StoreProduct = await storeProduct.findOne({
-        storeId: storeId,
-        productproID: productId,
-        isActive: true
-    }).populate({
-        path: 'productproID',
-        populate: { path: 'productUID' } // اطلاعات محصول کلی
-    });
-
-    if (!StoreProduct) {
-        return next(new ErrorResponse('Product not found in this store', 404));
-    }
-
-    res.status(200).json({
-        success: true,
-        data: StoreProduct
+        count: categories.length,
+        data: categories
     });
 });
 
@@ -118,4 +47,22 @@ module.exports.createStore = asyncHandler(async (req, res, next) => {
           data: shop_page
       });
 
+});
+module.exports.getProducts=asyncHandler(async(req,res,next)=>{
+    let query;
+    let queryStr=JSON.stringify(req.query);
+    queryStr = queryStr.replace(/\b(gt|gte|lt|lte|in)\b/g , match => `$${match}`);
+    query=product.find(JSON.parse(queryStr));
+    const products=await query;
+    res.status(200).json({success:true,count:products.length,data:products});
+});
+module.exports.getStoreProducts=asyncHandler(async(req,res,next)=>{
+
+});
+module.exports.getProductsByCategory = asyncHandler(async(req, res , next)=>{
+    
+});
+
+module.exports.getProductByID = asyncHandler(async(req,res,next)=>{
+    
 });

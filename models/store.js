@@ -2,6 +2,10 @@ const mongoose = require('mongoose');
 const slugify=require('slugify');
 
 const StoreSchema = new mongoose.Schema({
+    uid: { //uuid
+        type: String,
+        required: true,
+    },
     name:{
         type :String,
         required :[true,'store name is required'],

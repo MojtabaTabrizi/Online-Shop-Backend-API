@@ -51,7 +51,6 @@ module.exports.getUserByID = asyncHandler (async (req,res,next)=>{
 });
 
 
-// 
 module.exports.createUser = asyncHandler( async (req,res,next)=>{
    
     const user_acc=await user.create(req.body);

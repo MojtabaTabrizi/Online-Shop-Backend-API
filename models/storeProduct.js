@@ -1,12 +1,12 @@
 const mongoose=require('mongoose');
 
 const storeProductSchema = new mongoose.Schema({
-    storeId:{
+    storeUId:{
         type:mongoose.Schema.ObjectId,
         ref:'Store',
         required:true
-    },
-    productproID:{
+    },uid: String,
+    productproUID:{
         type:mongoose.Schema.ObjectId,
         ref:'ProductPro',
         required:true

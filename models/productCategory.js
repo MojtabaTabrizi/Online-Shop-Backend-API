@@ -1,6 +1,10 @@
 const mongoose = require("mongoose");
 
 const productCategorySchema = new mongoose.Schema({
+	storeUId:{
+        type: String,
+        required: true,
+	},
 	uid: { //uuid
 		type: String,
 		required: true,
